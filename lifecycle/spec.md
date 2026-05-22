@@ -1,0 +1,72 @@
+# Spec Phase
+
+## Purpose
+
+What happens after Triage → Full. Produces every design artifact a Worker can implement against.
+
+## Owned by
+
+**Orchestrator seat.** Spec is entirely Orchestrator-driven; no Worker or Validator runs in this phase.
+
+## Sequence
+
+1. **Grill Me** — ≥3 rounds, ~12 questions minimum. Probe the Design Tree across:
+   - **State management** — persistence, transitions, source of truth
+   - **Failure modes & self-healing** — how does the system recover?
+   - **Edge cases** — non-happy paths threatening integrity
+   - **Dependency resolution** — which decisions block others?
+   - **Interface boundaries** — where does one module end?
+   - **Data flow** — how does information traverse modules?
+
+   Extend to 40+ questions if the Design Tree is dense. Do not exit Grill Me until shared understanding is reached.
+
+2. **Ubiquitous Language** — author `<project>/.atelier/ubiquitous_language.md`. A markdown table:
+
+   | Term | Definition | Code Representation |
+   |---|---|---|
+   | ... | ... | ... |
+
+3. **Module Map (Deep Modules)** — author the "Abstraction Layers" section of `STATE.md`. Each module:
+   - Stable public interface (simple, narrow)
+   - Hidden internal complexity (encapsulation strategy — the "gray box")
+   - Why the rest of the system is forbidden from knowing the internals
+
+4. **Validation Contract** — author `<project>/.atelier/validation_contract.md`. End-to-end assertions in three categories:
+   - [ ] **Independent verification of intent** (e.g., "Calling `X(args)` with valid input returns Y")
+   - [ ] **Scrutiny-style behavioral assertions** (e.g., "All public functions have type signatures")
+   - [ ] **User-Testing-style behavioral assertions** (e.g., "User can complete signup in <3 clicks")
+
+5. **AGENTS.md** — author `<project>/AGENTS.md`. Locks at birth:
+   - **Vendor per seat** (frozen — no mid-mission override). Example:
+     ```yaml
+     seats:
+       orchestrator: { vendor: claude, model: opus }
+       worker: { vendor: claude, model: sonnet }
+       validators:
+         scrutiny: { vendor: codex }
+         contract: { vendor: codex }
+         user_testing: { vendor: claude }  # Computer Use
+         regression: { vendor: codex }
+         retrospective: { vendor: claude }
+     ```
+   - Project conventions (linters, formatters, file layout)
+   - Skills (commands & tools the Worker may use)
+   - Build / test / lint commands
+
+6. **STATE.md** — author `<project>/STATE.md` from the `_base` template with these sections filled:
+   - Vision — stable
+   - Abstraction Layers — from step 3
+   - Self-Sustaining Criteria — Definition of Done
+   - Current State — initialized
+   - What's Next — first 1-3 missions
+   - Recent Handoffs — empty
+   - Cold-Start Protocol — from template
+
+7. **Framework Snapshot** — copy AtelierBrain (from `~/.atelier-brain/` or fetched) into `<project>/.atelier/framework-snapshot/`. Pin the commit SHA in `<project>/.atelier/version`.
+
+8. **First Mission Seed** — create `<project>/.atelier/missions/001/{spec.md, state.yaml}`. Produce the first Worker Brief.
+
+## Exit criteria
+
+- All 8 artifacts produced and committed (one per-phase commit)
+- `state.yaml` for mission 001 advances to phase: `implement`

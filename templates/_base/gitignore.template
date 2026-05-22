@@ -1,0 +1,21 @@
+# Transient mission work dirs (not state — state is committed)
+.atelier/missions/*/work/
+
+# Environment / secrets — NEVER commit
+.env
+.env.*
+!.env.example
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editor noise
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project-specific additions go below this line
+{{PROJECT_GITIGNORE_ADDITIONS}}

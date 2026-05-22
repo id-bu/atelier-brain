@@ -1,0 +1,30 @@
+# Validation Contract — Mission {{MISSION_ID}}
+
+Acceptance assertions. **Authored before any code.** Workers may NOT modify this file. The Contract Validator (and User Testing Validator for category 3) verifies these assertions.
+
+## Categories
+
+### 1. Independent verification of intent
+
+Assertions verifiable by observing inputs and outputs, with no knowledge of implementation.
+
+- [ ] **{{ASSERTION_ID_1}}**: {{ASSERTION_TEXT_1}}
+- [ ] **{{ASSERTION_ID_2}}**: {{ASSERTION_TEXT_2}}
+
+### 2. Scrutiny — static behavioral assertions
+
+Verifiable by static analysis, type-checks, linting, structural rules.
+
+- [ ] **{{ASSERTION_ID_S1}}**: {{ASSERTION_TEXT_S1}}
+
+### 3. User Testing — end-to-end behavioral assertions
+
+Verifiable by acting as a user against the running system.
+
+- [ ] **{{ASSERTION_ID_U1}}**: {{ASSERTION_TEXT_U1}}
+
+## Rules
+
+- Each assertion has a **stable ID**. Once assigned, it never changes — the Regression Validator depends on this.
+- Assertions are **immutable mid-mission**. To change one, the mission must be rescoped through the Orchestrator (and even then, the rule is "change the Worker Brief, not the contract" unless the contract itself is wrong).
+- Marking an assertion `[x]` means the Contract Validator (or User Testing Validator for category 3) has verified it. Workers do NOT mark these.

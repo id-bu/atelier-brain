@@ -1,0 +1,51 @@
+# {{PROJECT_NAME}} — State Vector
+
+> Every session reads this file first. If you're a fresh agent reading this, follow the **Cold-Start Protocol** at the bottom.
+
+## Vision
+
+{{VISION_PARAGRAPH}}
+
+## Abstraction Layers
+
+{{MODULE_MAP}}
+
+<!-- Each module declared as:
+1. **Module Name** — Stable public interface (one sentence). Hidden internal complexity (one sentence). Why other modules cannot know the internals.
+-->
+
+## Self-Sustaining Criteria (Definition of Done)
+
+{{SELF_SUSTAINING_CRITERIA}}
+
+<!-- When is this project "shipped"? Bullet list of observable criteria. -->
+
+## Current State
+
+{{CURRENT_STATE}}
+
+<!-- What exists. What works. What's broken. What's stubbed. Populated by Orchestrator at birth; rewritten by Retrospective Validator at each mission close. Orchestrator appends an "In Progress" subsection at each Worker handoff. -->
+
+## What's Next
+
+{{NEXT_MISSIONS}}
+
+<!-- 1-3 concrete next missions or actions. Rewritten by Retrospective Validator at mission close. -->
+
+## Recent Handoffs
+
+<!-- Append-only by Retrospective Validator at mission close. Last 5 retained; older roll off. Full history in .atelier/missions/. -->
+
+## Cold-Start Protocol
+
+If you are a fresh Claude Code or Codex session opened against this repo:
+
+1. Read this file (you're doing it).
+2. Read `AGENTS.md` for project conventions and vendor assignments.
+3. Read `.atelier/missions/<latest>/state.yaml` to see what's in flight.
+4. Check `git log -5 --oneline` to see the last few commits.
+5. Look at the **What's Next** list above. The top item is the next concrete action.
+
+If you were summoned by the Orchestrator with a Worker Brief, read your brief at `.atelier/missions/<id>/briefs/feature-<n>.yaml` and do that work; STATE.md is for situational awareness only.
+
+Do not skim. Do not begin work before reading. This file is the truth.

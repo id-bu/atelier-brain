@@ -1,0 +1,15 @@
+# Ubiquitous Language — {{PROJECT_NAME}}
+
+Shared glossary. Used by the human, Orchestrator, Worker, and Validators. If a term appears in mission spec, contract, code, or handoffs, it MUST be defined here.
+
+| Term | Definition | Code Representation |
+|---|---|---|
+| {{TERM_1}} | {{DEFINITION_1}} | {{CODE_REPR_1}} |
+| {{TERM_2}} | {{DEFINITION_2}} | {{CODE_REPR_2}} |
+
+## Conventions
+
+- Terms are **case-sensitive**.
+- **No synonyms.** Pick one term; use it everywhere.
+- New terms discovered mid-mission are appended here in the **same commit** as their first use.
+- Code Representation: the canonical class/function/type/variable name the term maps to in the codebase.

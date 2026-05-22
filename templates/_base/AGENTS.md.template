@@ -1,0 +1,69 @@
+# AGENTS.md — {{PROJECT_NAME}}
+
+This file is the **static briefing packet** for AI coding agents working on this project. Read this before doing anything.
+
+## What this project is
+
+{{ONE_PARAGRAPH_PROJECT_DESCRIPTION}}
+
+## Seats — vendor assignments (LOCKED at birth)
+
+These assignments are frozen for the lifetime of this project. **No mid-mission override.** Changes require Orchestrator authority + explicit human approval.
+
+```yaml
+seats:
+  orchestrator:
+    vendor: {{ORCHESTRATOR_VENDOR}}        # default: claude
+    model: {{ORCHESTRATOR_MODEL}}          # default: opus
+  worker:
+    vendor: {{WORKER_VENDOR}}              # claude or codex
+    model: {{WORKER_MODEL}}                # e.g. sonnet
+  validators:
+    scrutiny:
+      vendor: {{SCRUTINY_VENDOR}}          # cross-provider; codex if worker is claude
+    contract:
+      vendor: {{CONTRACT_VENDOR}}          # cross-provider
+    user_testing:
+      vendor: {{USER_TESTING_VENDOR}}      # claude (computer use is more mature)
+    regression:
+      vendor: {{REGRESSION_VENDOR}}        # cross-provider
+    retrospective:
+      vendor: {{RETROSPECTIVE_VENDOR}}     # claude (analytical reasoning)
+```
+
+## Build / Test / Lint commands
+
+```
+build:  {{BUILD_COMMAND}}
+test:   {{TEST_COMMAND}}
+lint:   {{LINT_COMMAND}}
+format: {{FORMAT_COMMAND}}
+type:   {{TYPECHECK_COMMAND}}
+```
+
+## Conventions
+
+- **Languages:** {{LANGUAGES}}
+- **File layout:** {{FILE_LAYOUT}}
+- **Test framework:** {{TEST_FRAMEWORK}}
+- **Code style:** {{STYLE_GUIDE}}
+
+## Skills available to the Worker
+
+{{SKILLS_LIST}}
+
+## Test policy
+
+Workers may write **unit tests** for their own implementation. The Contract Validator owns all **acceptance tests** against `.atelier/validation_contract.md`. See `.atelier/framework-snapshot/seats/worker.md` for the full rule and the recorded tradeoff.
+
+## Ubiquitous Language
+
+See `.atelier/ubiquitous_language.md` for the shared domain glossary. All terms used in spec, contract, code, or handoffs MUST appear there.
+
+## Pointers
+
+- Framework snapshot: `.atelier/framework-snapshot/` (frozen at birth)
+- Framework version: `.atelier/version` (commit SHA)
+- Active missions: `.atelier/missions/`
+- Retrospective candidate deltas: `.atelier/retrospectives/`
+- Cold-start protocol: `STATE.md` (bottom)
