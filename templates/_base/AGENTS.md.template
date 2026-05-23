@@ -56,6 +56,15 @@ type:   {{TYPECHECK_COMMAND}}
 
 Workers may write **unit tests** for their own implementation. The Contract Validator owns all **acceptance tests** against `.atelier/validation_contract.md`. See `.atelier/framework-snapshot/seats/worker.md` for the full rule and the recorded tradeoff.
 
+## Naming hygiene (enforced)
+
+Every mission, milestone, and feature has a human-readable **title** (≤8 words) and **description** (one sentence). **NEVER reference an entity by ID alone in any text output** — STATE.md, handoffs, commit messages, prose responses. Use either:
+
+- `f042-csv-parser "CSV parser with header detection"` (ID + quoted title)
+- `the CSV parser feature` (title-only in prose)
+
+The Scrutiny Validator scans handoff files, STATE.md, and commit messages for ID-only references and fails on any error. This prevents the "what is M3?" failure mode where agents reference entities by opaque code without communicating what they actually are.
+
 ## Ubiquitous Language
 
 See `.atelier/ubiquitous_language.md` for the shared domain glossary. All terms used in spec, contract, code, or handoffs MUST appear there.

@@ -7,7 +7,8 @@ Every mission has one `state.yaml` at `.atelier/missions/<id>/state.yaml`. It is
 ```yaml
 mission:
   id: <string, kebab-case, e.g. "001-hello-foundry">
-  title: <string, one-line>
+  title: <string, ≤8 words, human-readable, e.g. "Hello-world Foundry mission">
+  description: <string, one paragraph in plain English — what this mission accomplishes>
   created_at: <iso8601-utc>
   current_phase: <spec|implement|validate|rescope|retrospective|complete|escalated>
   rescope_cycles: <int, 0..3>
@@ -22,10 +23,20 @@ mission:
     artifact: <relative path to spec.md>
     completed_at: <iso8601-utc|null>
 
+  milestones:                                            # organizational grouping; optional for small missions
+    - id: <string, kebab-case, e.g. "m01-data-ingest">
+      title: <string, ≤8 words, human-readable, e.g. "Data ingest pipeline">
+      description: <string, one sentence — the epic-level outcome>
+      feature_ids: [<feature-id>, ...]
+      status: <pending|in_progress|complete>
+
   implement:
     current_feature_id: <string|null>
     features:
-      - id: <string>
+      - id: <string, kebab-case, e.g. "f001-parse-csv">
+        title: <string, ≤8 words, e.g. "CSV parser with header detection">
+        description: <string, one sentence — what gets built>
+        milestone_id: <string|null>                      # references milestones[].id; null if mission has no milestones
         brief_path: <relative path>
         worker_handoff_path: <relative path|null>
         status: <pending|in_progress|success|partial|blocked>
@@ -57,6 +68,7 @@ mission:
 - All paths are **relative to the project root**.
 - Empty/absent values use `null`, not empty string, not missing key.
 - The file is committed to git at every phase transition (one commit per transition).
+- **Naming hygiene (enforced by Scrutiny Validator):** every mission, milestone, and feature has a human-readable `title` (≤8 words) and `description` (one sentence). IDs alone are insufficient — the Scrutiny Validator fails any handoff, STATE.md update, or commit message that references an entity by ID without its title.
 
 ## Resumability contract
 

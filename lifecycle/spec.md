@@ -31,6 +31,16 @@ What happens after Triage → Full. Produces every design artifact a Worker can 
    - Hidden internal complexity (encapsulation strategy — the "gray box")
    - Why the rest of the system is forbidden from knowing the internals
 
+3b. **Milestone Breakdown (mission-001 and onward)** — for any mission expected to span ≥3 features, author a milestone breakdown. Each milestone has:
+   - `id` — kebab-case, e.g. `m01-data-ingest`
+   - `title` — ≤8 words, human-readable, e.g. *"Data ingest pipeline"*
+   - `description` — one sentence stating the epic-level outcome
+   - Initial `feature_ids` — features assigned to the milestone (may grow as the mission progresses)
+
+   Small missions (≤2 features) may skip milestones — features go directly under the mission. Milestones are an organizational layer; they do not change the validator pipeline cadence (validators still run per feature; Regression + Retrospective at mission close).
+
+   **Every feature MUST have `id`, `title`, and `description`** regardless of whether milestones are used. ID-only references are a Scrutiny Validator failure.
+
 4. **Validation Contract** — author `<project>/.atelier/validation_contract.md`. End-to-end assertions in three categories:
    - [ ] **Independent verification of intent** (e.g., "Calling `X(args)` with valid input returns Y")
    - [ ] **Scrutiny-style behavioral assertions** (e.g., "All public functions have type signatures")

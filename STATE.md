@@ -29,7 +29,16 @@ AtelierBrain is "done" when:
 
 ## Current State
 
-**Phase 1 — Foundational artifacts: COMPLETE (uncommitted).**
+**Phase 1 — Foundational artifacts: COMPLETE and PUSHED to `github.com/id-bu/atelier-brain` (public, branch `main`).**
+
+**Phase 1.1 — Naming hygiene + milestones added on top:**
+- Added milestone layer to mission state (organizational; mission → milestone → feature)
+- Added required `title` + `description` to every mission, milestone, feature
+- Added hard naming-hygiene rule enforced by Scrutiny Validator (ID-only references = error)
+- Updated Worker Brief schema with mission_title, feature_title, feature_description, milestone_title fields
+- Reason: prevent the "what is M3?" failure mode where agents reference entities by opaque code
+
+
 
 ✅ Repo skeleton initialized at `~/Projects/personal/atelier-brain/`
 ✅ `ORCHESTRATOR.md` — bootstrap entry prompt

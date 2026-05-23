@@ -10,8 +10,14 @@ Five handoff types. All YAML files committed to git. Filenames embed timestamp `
 ```yaml
 worker_brief:
   mission_id: <string>
+  mission_title: <string>                # required; never refer to mission by ID alone
   feature_id: <string>
-  rescope_iteration: <int, 0..3>   # 0 for first attempt; 1+ if rescoped
+  feature_title: <string>                # required; ≤8 words
+  feature_description: <string>          # required; one sentence
+  milestone_id: <string|null>
+  milestone_title: <string|null>         # required if milestone_id is non-null
+  milestone_description: <string|null>   # required if milestone_id is non-null
+  rescope_iteration: <int, 0..3>         # 0 for first attempt; 1+ if rescoped
   target_interface: |
     <module interface signature + docstring + example calls>
   assigned_assertions:
@@ -26,7 +32,7 @@ worker_brief:
   ubiquitous_language_in_scope:
     - term: <term>
       definition: <definition>
-  rescope_context: <text|null>     # populated only if rescope_iteration > 0
+  rescope_context: <text|null>           # populated only if rescope_iteration > 0
 ```
 
 ## 2. Worker Handoff
@@ -136,3 +142,4 @@ mission_close:
 - `null` for empty/absent values, never empty string or missing key.
 - Filename timestamps use `YYYY-MM-DDTHHMMSSZ` (no colons).
 - All handoff files are committed to git at the phase boundary that produced them.
+- **Naming hygiene:** every reference to a mission, milestone, or feature MUST include the entity's human-readable title alongside its ID. Worker Briefs require `*_title` fields; Worker Handoffs and Validator Results should reference parent entities by `<id> "<title>"` form in prose fields. The Scrutiny Validator fails any handoff that references entities by ID alone.

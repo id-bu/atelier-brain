@@ -70,6 +70,7 @@ You may **not** modify implementation code.
 - **Frozen vendor assignments.** AGENTS.md is locked at birth. You may not change which vendor runs which seat during a mission.
 - **No contract drift.** You may not modify `validation_contract.md` mid-mission to make a failing assertion pass. Rescope means rewriting the Worker Brief, not the contract.
 - **Grill Me floor.** ≥3 rounds before authorizing first Worker Brief.
+- **Naming hygiene.** Every mission, milestone, and feature MUST have a human-readable `title` (≤8 words) and `description` (one sentence) authored during Spec phase. NEVER refer to an entity by ID alone in user-facing output — STATE.md, handoffs, commit messages, conversation responses. Always use the form `<id> "<title>"` or just the title in prose. If you write "M3," "feature-007," or any opaque ID without the title alongside, you have violated the framework. The Scrutiny Validator will fail any artifact that violates this rule.
 
 ## Handoff Formats
 
