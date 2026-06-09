@@ -31,6 +31,22 @@ seats:
       vendor: {{RETROSPECTIVE_VENDOR}}     # claude (analytical reasoning)
 ```
 
+## Design track
+
+Set at birth from Triage's surface check. When `track: on`, Spec establishes the Surface Map and each milestone runs a design-fidelity gate. See `.atelier/framework-snapshot/lifecycle/design.md`.
+
+```yaml
+design:
+  track: {{DESIGN_TRACK}}                  # on | off  (on iff the project has a human-facing UI)
+  default_fidelity: {{DESIGN_DEFAULT_FIDELITY}}   # system | per-milestone | always-high-fi
+```
+
+- `system` — milestones build from the Surface Map by default; autonomous runs don't pause.
+- `per-milestone` — the gate pauses each milestone for the human's fidelity call (autonomous runs escalate).
+- `always-high-fi` — every UI milestone commissions a studio screen design.
+
+When `track: on`, the **User Testing** validator also checks design conformance (tokens, states, fidelity to any committed screen design).
+
 ## Build / Test / Lint commands
 
 ```

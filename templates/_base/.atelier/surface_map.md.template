@@ -1,0 +1,38 @@
+# Surface Map — {{PROJECT_NAME}}
+
+The project's design **language**, established once at Spec and reused by every mission. Directional, not pixel-exact. The UI counterpart to the Module Map. Authored from a typed studio round-trip (see `.atelier/framework-snapshot/lifecycle/design.md`); the runnable artifact lives beside this file in `.atelier/design/system/`.
+
+> Only present when `design_track: on`.
+
+## Reference artifact
+
+- **Committed artifact:** {{SURFACE_ARTIFACT_PATH}}   <!-- e.g. .atelier/design/system/index.html -->
+- **Source (studio URL, reference only):** {{STUDIO_URL_OR_NULL}}
+
+## Design tokens
+
+| Token group | Values |
+|---|---|
+| Color | {{COLOR_TOKENS}} |
+| Type | {{TYPE_TOKENS}} |
+| Spacing | {{SPACING_TOKENS}} |
+| Radii / density | {{RADII_DENSITY}} |
+
+## Core components
+
+| Component | Purpose | States |
+|---|---|---|
+| {{COMPONENT_1}} | {{COMPONENT_1_PURPOSE}} | {{COMPONENT_1_STATES}} |
+
+## Layout primitives
+
+{{LAYOUT_PRIMITIVES}}   <!-- page shell, grid, navigation pattern -->
+
+## Representative screens
+
+{{REPRESENTATIVE_SCREENS}}   <!-- the language shown in action; 1-2 composed screens -->
+
+## Coverage & gaps
+
+- **Covers:** {{COVERS}}
+- **Gaps (do NOT invent — raise blocked if a feature needs these):** {{GAPS}}

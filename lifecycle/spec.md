@@ -20,6 +20,8 @@ What happens after Triage → Full. Produces every design artifact a Worker can 
 
    Extend to 40+ questions if the Design Tree is dense. Do not exit Grill Me until shared understanding is reached.
 
+   **If `design_track: on`** (see `lifecycle/design.md`), also probe the **Surface Tree** — the product-design lens: screens & navigation (information architecture), key user journeys, every state (empty / loading / error / success), interaction & affordances, the visual token set (type, color, spacing, density), responsive breakpoints, accessibility, and microcopy.
+
 2. **Ubiquitous Language** — author `<project>/.atelier/ubiquitous_language.md`. A markdown table:
 
    | Term | Definition | Code Representation |
@@ -41,10 +43,13 @@ What happens after Triage → Full. Produces every design artifact a Worker can 
 
    **Every feature MUST have `id`, `title`, and `description`** regardless of whether milestones are used. ID-only references are a Scrutiny Validator failure.
 
-4. **Validation Contract** — author `<project>/.atelier/validation_contract.md`. End-to-end assertions in three categories:
+3c. **Surface Map (`design_track: on` only)** — the project's design *language*, the UI counterpart to the Module Map. Drive a typed studio round-trip (see `lifecycle/design.md`): brief the studio → receive a self-contained UI artifact → commit it to `<project>/.atelier/design/system/` with a `surface_map.md` (tokens, core components, layout primitives, representative screen). Record it as a layer in `STATE.md` → Abstraction Layers. Established **once** and reused by every mission; per-screen high-fidelity is decided later, per milestone, at the `milestone-plan` gate.
+
+4. **Validation Contract** — author `<project>/.atelier/validation_contract.md`. End-to-end assertions in three categories (a fourth when `design_track: on`):
    - [ ] **Independent verification of intent** (e.g., "Calling `X(args)` with valid input returns Y")
    - [ ] **Scrutiny-style behavioral assertions** (e.g., "All public functions have type signatures")
    - [ ] **User-Testing-style behavioral assertions** (e.g., "User can complete signup in <3 clicks")
+   - [ ] **Design-fidelity assertions** (`design_track: on`; e.g., "Renders with the Surface Map token set", "Empty / loading / error states implemented", "Matches the committed screen design for this milestone")
 
 5. **AGENTS.md** — author `<project>/AGENTS.md`. Locks at birth:
    - **Vendor per seat** (frozen — no mid-mission override). Example:
@@ -78,5 +83,5 @@ What happens after Triage → Full. Produces every design artifact a Worker can 
 
 ## Exit criteria
 
-- All 8 artifacts produced and committed (one per-phase commit)
-- `state.yaml` for mission 001 advances to phase: `implement`
+- All 8 artifacts produced and committed (plus the Surface Map when `design_track: on`) — one per-phase commit
+- `state.yaml` for mission 001 advances to its first phase: `milestone-plan` when `design_track: on`, otherwise `implement`

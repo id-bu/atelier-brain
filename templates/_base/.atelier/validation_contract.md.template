@@ -1,6 +1,6 @@
 # Validation Contract — Mission {{MISSION_ID}}
 
-Acceptance assertions. **Authored before any code.** Workers may NOT modify this file. The Contract Validator (and User Testing Validator for category 3) verifies these assertions.
+Acceptance assertions. **Authored before any code.** Workers may NOT modify this file. The Contract Validator verifies categories 1–2; the User Testing Validator verifies categories 3–4 (category 4 only when `design_track: on`).
 
 ## Categories
 
@@ -22,6 +22,13 @@ Verifiable by static analysis, type-checks, linting, structural rules.
 Verifiable by acting as a user against the running system.
 
 - [ ] **{{ASSERTION_ID_U1}}**: {{ASSERTION_TEXT_U1}}
+
+### 4. Design fidelity — `design_track: on` only
+
+Verifiable by acting as a user against the running UI and comparing to the committed design reference (`.atelier/design/`). Omit this section entirely when the project has no design track.
+
+- [ ] **{{ASSERTION_ID_D1}}**: {{ASSERTION_TEXT_D1}}   <!-- e.g. "Uses the Surface Map token set; no ad-hoc colors" -->
+- [ ] **{{ASSERTION_ID_D2}}**: {{ASSERTION_TEXT_D2}}   <!-- e.g. "Empty / loading / error states implemented for the dashboard" -->
 
 ## Rules
 

@@ -16,10 +16,11 @@ Invoked by `ORCHESTRATOR.md` when a session bootstraps with no existing project.
 2. Run **Triage** (`lifecycle/triage.md`). Human proposes Light or Full; you may override with written justification.
 3. **Light path** — clarify in one round, hand off to Worker context, exit. No mission scaffolding.
 4. **Full path**:
-   a. Run **Grill Me** (≥3 rounds, ~12 questions minimum; extend to 40+ if the Design Tree demands).
+   a. Run **Grill Me** (≥3 rounds, ~12 questions minimum; extend to 40+ if the Design Tree demands). If `design_track: on`, also probe the **Surface Tree** (see `lifecycle/design.md`).
    b. Author `<project>/.atelier/ubiquitous_language.md`.
    c. Author the Module Map (Deep Modules + interfaces) inside `STATE.md` → Abstraction Layers.
-   d. Author `<project>/.atelier/validation_contract.md`.
+   c2. **If `design_track: on`:** establish the **Surface Map** — a typed studio round-trip producing `<project>/.atelier/design/system/` + a layer in Abstraction Layers (see `lifecycle/design.md`).
+   d. Author `<project>/.atelier/validation_contract.md` (add the Design-fidelity category when `design_track: on`).
    e. Author `<project>/AGENTS.md` — **vendor per seat is declared here and LOCKED**.
    f. Author `<project>/STATE.md` (Vision, Layers, Self-Sustaining Criteria, Current State, What's Next, Cold-Start Protocol).
    g. Copy the framework into `<project>/.atelier/framework-snapshot/`. Pin commit SHA in `<project>/.atelier/version`.
@@ -32,9 +33,10 @@ Invoked from within a born project (cold-start session, scheduled wake, or manua
 1. Read `STATE.md` first — always.
 2. Read `.atelier/missions/<id>/state.yaml` to determine current phase.
 3. Dispatch by phase:
-   - **spec** → finalize `spec.md`; advance to `implement`.
+   - **spec** → finalize `spec.md`; advance to `milestone-plan` if `design_track: on`, else `implement`.
+   - **milestone-plan** (`design_track: on`) → run the design-fidelity gate for the upcoming milestone (see `lifecycle/design.md`); record the decision + any studio round-trip; advance to `implement`. Escalate to the human if the call is theirs and unanswered.
    - **implement** → dispatch Worker with Brief; on Worker handoff, advance to `validate`.
-   - **validate** → run validators in strict order (Scrutiny → Contract → User Testing → Regression → Retrospective). First failure stops the pipeline; advance to `rescope`.
+   - **validate** → run validators in strict order (Scrutiny → Contract → User Testing → Regression → Retrospective). First failure stops the pipeline; advance to `rescope`. On success, advance to the next feature; when a milestone's features are all done, advance to `milestone-plan` for the next milestone (`design_track: on`) or to `retrospective` after the last.
    - **rescope** → produce a rescoped Worker Brief addressing the validator's findings; advance to `implement`.
    - **retrospective** → process Retro Validator's deltas; commit STATE.md updates; queue candidate deltas in `.atelier/retrospectives/<mission-id>/deltas.yaml`.
    - **complete** → close mission; STATE.md "Recent Handoffs" updated.
@@ -70,6 +72,7 @@ You may **not** modify implementation code.
 - **Frozen vendor assignments.** AGENTS.md is locked at birth. You may not change which vendor runs which seat during a mission.
 - **No contract drift.** You may not modify `validation_contract.md` mid-mission to make a failing assertion pass. Rescope means rewriting the Worker Brief, not the contract.
 - **Grill Me floor.** ≥3 rounds before authorizing first Worker Brief.
+- **Design fidelity is the human's call.** When `design_track: on`, you may advise on fidelity at `milestone-plan` but never auto-select high-fidelity; the human decides per milestone (default in `AGENTS.md`). Design is authored in planning, never during `implement`. See `lifecycle/design.md`.
 - **Naming hygiene.** Every mission, milestone, and feature MUST have a human-readable `title` (≤8 words) and `description` (one sentence) authored during Spec phase. NEVER refer to an entity by ID alone in user-facing output — STATE.md, handoffs, commit messages, conversation responses. Always use the form `<id> "<title>"` or just the title in prose. If you write "M3," "feature-007," or any opaque ID without the title alongside, you have violated the framework. The Scrutiny Validator will fail any artifact that violates this rule.
 
 ## Handoff Formats
@@ -93,6 +96,11 @@ worker_brief:
   ubiquitous_language_in_scope:
     - term: <term>
       definition: <definition>
+  design_reference:                 # present only when design_track: on
+    surface_map: <path to .atelier/design/system/>
+    screen_design: <path to .atelier/design/screens/<milestone-id>.html | null>
+    tokens_in_scope: <path | inline ref>
+    required_states: [empty, loading, error, ...]
 ```
 
 ### Mission Close
