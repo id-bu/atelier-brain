@@ -53,13 +53,16 @@ The Orchestrator copies the framework into `<project>/.atelier/framework-snapsho
    └── Full Mission:
         ↓ ubiquitous_language.md
         ↓ Module Map  (Deep Modules + interfaces)
+        ↓ Surface Map  (design_track: on — the UI design language)
         ↓ validation_contract.md
         ↓ propose project hosting (light=local, full=GitHub)
         ↓ freeze framework snapshot into .atelier/
         ↓ AGENTS.md + STATE.md at project root
+   [per milestone, if design_track: on]
+        ↓ milestone-plan  →  human's design-fidelity gate (Surface Map | self-author | studio high-fi)
    [Worker]   clean slate per feature
         ↓ Structured Handoff
-   [Validators]   Scrutiny → Contract → User Testing → Regression
+   [Validators]   Scrutiny → Contract → User Testing (+design conformance) → Regression
         ↓ pass → Retrospective → emit deltas → done
         ↓ fail → Orchestrator rescopes → loop
 ```
@@ -112,6 +115,17 @@ A **Seat** is a filled-in agent role — a model + prompt + tool policy + handof
 
 The human proposes; the Orchestrator may override with a written justification. See `lifecycle/triage.md`.
 
+## Optional design track
+
+For projects with a human-facing UI, Triage flips `design_track: on` (a surface check, independent of Light/Full). The track:
+
+- adds a **Surface Tree** to Grill Me (the product-design lens: screens, flows, states, tokens, accessibility);
+- establishes a **Surface Map** once at Spec — the UI design language (tokens, components, layout), the surface counterpart to the Module Map, authored via a typed round-trip to an external **design studio** (claude.ai artifact) and committed frozen under `.atelier/design/`;
+- runs a **per-milestone design-fidelity gate** at `milestone-plan` where the *human* decides — build on the Surface Map, self-author the piece, or commission a high-fidelity screen design — with a project-level default in `AGENTS.md`;
+- folds **design conformance** into the User Testing validator.
+
+Design is *authored* in planning and *verified* in validation — never produced live during `implement`, and never decided automatically. Backend/CLI/library projects skip the entire track. See `lifecycle/design.md`.
+
 ## Lineage and credits
 
 - **Factory.ai** — Mission methodology, Orchestrator/Worker/Validator triad, AGENTS.md primitive
@@ -120,4 +134,4 @@ The human proposes; the Orchestrator may override with a written justification. 
 
 ## Status
 
-Phase 1 in progress: framework artifacts are being written. Not yet dogfooded on a real project. See `STATE.md` for live status.
+Phase 1 complete and pushed (public `main`). Phase 1.1 added milestones + naming hygiene; Phase 1.2 added the optional design track. Not yet dogfooded on a real project. See `STATE.md` for live status.

@@ -32,6 +32,11 @@ worker_brief:
   ubiquitous_language_in_scope:
     - term: <term>
       definition: <definition>
+  design_reference:                      # present only when design_track: on; see lifecycle/design.md
+    surface_map: <relative path to .atelier/design/system/>
+    screen_design: <relative path to .atelier/design/screens/<milestone-id>.html | null>
+    tokens_in_scope: <relative path | inline ref>
+    required_states: [<empty|loading|error|success|...>]
   rescope_context: <text|null>           # populated only if rescope_iteration > 0
 ```
 

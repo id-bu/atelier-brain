@@ -13,6 +13,7 @@ You start with no prior conversation context. Your context is exactly:
 - `AGENTS.md` — project conventions, build/test commands, skills
 - `STATE.md` — read for situational awareness only; do not act beyond your brief
 - The target interface and the assigned validation assertions
+- The `design_reference` in your Brief, if present (`design_track: on`) — the Surface Map and any committed screen design for this milestone
 
 You do **not** receive:
 
@@ -46,6 +47,7 @@ If at any point this proves to cause masked bugs, the project's `AGENTS.md` may 
 - **Acceptance tests are not yours.** Unit tests for your implementation: yes. Acceptance tests against the validation contract: no — those belong to the Contract Validator.
 - **Run exit checks.** Before handoff, run every command in `exit_checks`. Capture exit codes in the handoff.
 - **Honest handoff.** If something is broken, unfinished, or skipped — say so. Never claim success on partial work.
+- **Build to the design reference, don't invent UI.** If a `design_reference` is present, build the screens/states it covers using its token set and components. Do **not** invent UI beyond what it covers — if a covered feature needs a screen the reference omits (a `gaps` entry), STOP and report `status: blocked`. Design fidelity is checked by the User Testing Validator.
 
 ## Worker Handoff Format
 

@@ -10,8 +10,9 @@ mission:
   title: <string, ≤8 words, human-readable, e.g. "Hello-world Foundry mission">
   description: <string, one paragraph in plain English — what this mission accomplishes>
   created_at: <iso8601-utc>
-  current_phase: <spec|implement|validate|rescope|retrospective|complete|escalated>
+  current_phase: <spec|milestone-plan|implement|validate|rescope|retrospective|complete|escalated>
   rescope_cycles: <int, 0..3>
+  design_track: <on|off>                                 # from Triage has_ui; see lifecycle/design.md
   phase_history:
     - phase: <phase>
       entered_at: <iso8601-utc>
@@ -29,6 +30,11 @@ mission:
       description: <string, one sentence — the epic-level outcome>
       feature_ids: [<feature-id>, ...]
       status: <pending|in_progress|complete>
+      design:                                            # present only when design_track: on; set at milestone-plan
+        fidelity: <system|self-authored|high-fi>         # the human's call at the milestone-plan gate
+        decided_by: <human|default>                      # "default" = AGENTS.md default_fidelity, no pause
+        brief: <relative path to design brief | null>    # requirements passed to the studio (high-fi)
+        reference: <relative path>                       # the Surface Map, an inline spec, or a screen design
 
   implement:
     current_feature_id: <string|null>

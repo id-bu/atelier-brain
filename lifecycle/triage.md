@@ -36,6 +36,14 @@ Examples:
 
 The override is adversarial: the Orchestrator may push back on the human's framing.
 
+### Surface check — UI gate (independent of Light/Full)
+
+Orthogonal to the Light/Full score, ask one more question:
+
+> **Does a human interact with this through a visual UI?** → `design_track: on | off`
+
+This gates the optional **design track** (`lifecycle/design.md`), not the mission classification. A project can be Full + UI (an app), Full + no-UI (a library), or Light + UI (a one-page mockup). When `off`, no design step ever runs.
+
 ## Output
 
 ```yaml
@@ -50,6 +58,8 @@ triage_decision:
   orchestrator_override: <true|false>
   override_justification: <text or null>
   final_classification: <light|full>
+  has_ui: <true|false>             # surface check
+  design_track: <on|off>           # on iff has_ui; gates lifecycle/design.md
 ```
 
 Where it gets written:
@@ -60,3 +70,4 @@ Where it gets written:
 
 - **Light** → Orchestrator clarifies in one round, dispatches to Worker context, exits. No mission scaffolding.
 - **Full** → Orchestrator begins Birth Mode steps 4a onward (see `seats/orchestrator.md`).
+- **`design_track: on`** → Spec also establishes the Surface Map, and each milestone gets a design-fidelity gate. See `lifecycle/design.md`.
