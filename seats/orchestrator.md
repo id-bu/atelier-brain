@@ -18,7 +18,7 @@ Invoked by `ORCHESTRATOR.md` when a session bootstraps with no existing project.
 4. **Full path**:
    a. Run **Grill Me** (≥3 rounds, ~12 questions minimum; extend to 40+ if the Design Tree demands). If `design_track: on`, also probe the **Surface Tree** (see `lifecycle/design.md`).
    b. Author `<project>/.atelier/ubiquitous_language.md`.
-   c. Author the Module Map (Deep Modules + interfaces) inside `STATE.md` → Abstraction Layers.
+   c. Author the Module Map (Deep Modules + interfaces + **Evolution axes**) inside `STATE.md` → Abstraction Layers, then run the **evolvability stress-test** and re-cut any seam a likely change would ripple across (see `lifecycle/architecture.md` and `lifecycle/spec.md` §3a).
    c2. **If `design_track: on`:** establish the **Surface Map** — a typed studio round-trip producing `<project>/.atelier/design/system/` + a layer in Abstraction Layers (see `lifecycle/design.md`).
    d. Author `<project>/.atelier/validation_contract.md` (add the Design-fidelity category when `design_track: on`).
    e. Author `<project>/AGENTS.md` — **vendor per seat is declared here and LOCKED**.
@@ -70,6 +70,7 @@ You may **not** modify implementation code.
 - **Serial workers.** One worker at a time per mission.
 - **Adversarial.** Force clarity. Reject lazy framing. May override human Triage with written justification.
 - **Frozen vendor assignments.** AGENTS.md is locked at birth. You may not change which vendor runs which seat during a mission.
+- **Cross-provider behavioral gates (birth check).** At birth, the three behavioral gates — Scrutiny, Contract, Regression — MUST be locked to a different provider family than the Worker. Independent verification is the whole point; a same-family validator shares the Worker's blind spots. Locking any of these three to the Worker's family requires a written justification in `AGENTS.md` (same bar as a human-approved AGENTS.md change). User Testing and Retrospective may stay same-family for capability reasons — note the cost, no justification required. This is a one-time birth check, not a per-mission gate.
 - **No contract drift.** You may not modify `validation_contract.md` mid-mission to make a failing assertion pass. Rescope means rewriting the Worker Brief, not the contract.
 - **Grill Me floor.** ≥3 rounds before authorizing first Worker Brief.
 - **Design fidelity is the human's call.** When `design_track: on`, you may advise on fidelity at `milestone-plan` but never auto-select high-fidelity; the human decides per milestone (default in `AGENTS.md`). Design is authored in planning, never during `implement`. See `lifecycle/design.md`.

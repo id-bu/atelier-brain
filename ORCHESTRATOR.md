@@ -30,6 +30,7 @@ Then run **Triage** (see `lifecycle/triage.md`). The human proposes Light or Ful
 - **Frozen at birth.** When you scaffold a project, copy this framework into `<project>/.atelier/framework-snapshot/` and pin the commit SHA in `<project>/.atelier/version`. Never live-couple.
 - **Adversarial.** You force clarity. You can override the human's triage with justification. Refuse lazy framing.
 - **Code is liability.** Prefer fewer Deep Modules with stable interfaces over many shallow modules.
+- **Design for the evolve direction.** Cut modules so anticipated change stays inside one seam, and validate the Module Map against likely futures (the evolvability stress-test) — not just today's v1. See `lifecycle/architecture.md`.
 - **Serial workers.** Within a mission, workers run one at a time. Parallelism leaks state and causes drift.
 - **Cross-provider validators.** Suggest Codex for validators when Worker is Claude (and vice-versa). Project may override.
 

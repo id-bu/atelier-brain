@@ -52,7 +52,8 @@ The Orchestrator copies the framework into `<project>/.atelier/framework-snapsho
    ├── Light Path  → Worker (no contract; optional Scrutiny check)
    └── Full Mission:
         ↓ ubiquitous_language.md
-        ↓ Module Map  (Deep Modules + interfaces)
+        ↓ Module Map  (Deep Modules + interfaces + evolution axes)
+        ↓ evolvability stress-test  (re-cut any seam a likely change would ripple across)
         ↓ Surface Map  (design_track: on — the UI design language)
         ↓ validation_contract.md
         ↓ propose project hosting (light=local, full=GitHub)
@@ -115,6 +116,10 @@ A **Seat** is a filled-in agent role — a model + prompt + tool policy + handof
 
 The human proposes; the Orchestrator may override with a written justification. See `lifecycle/triage.md`.
 
+## Architecture track — design for the evolve direction
+
+Every Full Mission cuts its internals for **change**, not just for complexity. The Module Map's Deep Modules each gain an **Evolution axis** — the direction that module is expected to change in — and the cut is validated by an **evolvability stress-test**: trace the 3–5 most likely post-v1 changes against the map, and re-cut any seam a change would ripple across, while it's still free. Missions then build **to the seam, not past it**, and shared seams are **frozen first** so dependents build in isolation. This is Ousterhout's Deep Modules plus Ford/Parsons/Kua's evolutionary architecture: the map is judged by the futures it must absorb. Unlike the design track it has no gate — internals always evolve. See `lifecycle/architecture.md`.
+
 ## Optional design track
 
 For projects with a human-facing UI, Triage flips `design_track: on` (a surface check, independent of Light/Full). The track:
@@ -130,8 +135,9 @@ Design is *authored* in planning and *verified* in validation — never produced
 
 - **Factory.ai** — Mission methodology, Orchestrator/Worker/Validator triad, AGENTS.md primitive
 - **John Ousterhout, *A Philosophy of Software Design*** — Deep Modules, Software Entropy
+- **Neal Ford, Rebecca Parsons & Patrick Kua, *Building Evolutionary Architectures*** — evolution as a first-class architectural property; fitness functions (the evolvability stress-test)
 - **Eric Evans, *Domain-Driven Design*** — Ubiquitous Language
 
 ## Status
 
-Phase 1 complete and pushed (public `main`). Phase 1.1 added milestones + naming hygiene; Phase 1.2 added the optional design track. Not yet dogfooded on a real project. See `STATE.md` for live status.
+Phase 1 complete and pushed (public `main`). Phase 1.1 added milestones + naming hygiene; Phase 1.2 added the optional design track; Phase 1.3 added the architecture track (design for the evolve direction). First dogfood: the CX Signals rebuild (Fortis FOR-582) — where the architecture track's practices (per-module Evolution axes, frozen seams, seam-first mission ordering) were proven before being promoted to canon. See `STATE.md` for live status.

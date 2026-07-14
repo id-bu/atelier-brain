@@ -17,6 +17,7 @@ What happens after Triage → Full. Produces every design artifact a Worker can 
    - **Dependency resolution** — which decisions block others?
    - **Interface boundaries** — where does one module end?
    - **Data flow** — how does information traverse modules?
+   - **Evolution direction** — how is this likely to grow or change after v1 (new source, deeper data, more rules, a swapped backend, a module split to its own process)? Does the current module cut keep each of those changes local? (feeds the evolvability stress-test, step 3a — see `lifecycle/architecture.md`)
 
    Extend to 40+ questions if the Design Tree is dense. Do not exit Grill Me until shared understanding is reached.
 
@@ -32,6 +33,9 @@ What happens after Triage → Full. Produces every design artifact a Worker can 
    - Stable public interface (simple, narrow)
    - Hidden internal complexity (encapsulation strategy — the "gray box")
    - Why the rest of the system is forbidden from knowing the internals
+   - **Evolution axis** — the direction(s) this module is expected to change in, and the one-line reason the seam is drawn so that change stays *inside* it (see `lifecycle/architecture.md`)
+
+3a. **Evolvability stress-test** — before accepting the Module Map, list the 3–5 most likely post-v1 changes (from Grill Me's evolution-direction probe) and trace each against the map: is it a one-module edit, or does it ripple across seams? A local change confirms the cut; a rippling change is the signal to **re-cut the seams now, while it's free**, then re-trace. The map is validated against the futures it must absorb — the architecture's fitness function — not just against today's v1. This shapes the *seams*, never the *scope of v1* (you do not build v2). Record the surviving trace beside the Module Map. See `lifecycle/architecture.md`.
 
 3b. **Milestone Breakdown (mission-001 and onward)** — for any mission expected to span ≥3 features, author a milestone breakdown. Each milestone has:
    - `id` — kebab-case, e.g. `m01-data-ingest`
@@ -84,4 +88,5 @@ What happens after Triage → Full. Produces every design artifact a Worker can 
 ## Exit criteria
 
 - All 8 artifacts produced and committed (plus the Surface Map when `design_track: on`) — one per-phase commit
+- Module Map carries an Evolution axis per module and passes the evolvability stress-test (step 3a)
 - `state.yaml` for mission 001 advances to its first phase: `milestone-plan` when `design_track: on`, otherwise `implement`

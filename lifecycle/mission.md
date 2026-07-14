@@ -39,6 +39,16 @@ When `design_track: on`, each milestone begins with a `milestone-plan` beat — 
 
 Because the call is the human's, an autonomous advance (scheduled routine / cron) with `default_fidelity: per-milestone` **escalates** at `milestone-plan` instead of guessing — the same circuit-breaker spirit as the rescope bound. A project whose `default_fidelity` is `system` advances without pausing.
 
+## Missions reflect the architecture
+
+A mission does not just build a feature — it builds a **module against its seam**, in a way that reflects the Module Map and its declared evolution. Two rules (full rationale in `lifecycle/architecture.md`):
+
+1. **Build to the seam, not past it.** The Worker Brief's `target_interface` is built wide enough to absorb the module's **Evolution axis** and no wider — don't build the future, don't foreclose it. During Spec the Orchestrator checks `target_interface` against the module's Evolution axis; a seam that contradicts the axis is a Spec defect, fixed before the Worker starts.
+
+2. **Seam-first ordering.** When modules share a seam (an interface or a shared table), the mission that establishes and **freezes** that seam runs first; dependents are then built against the frozen contract, in isolation, in any order. Do not build two sides of an unfrozen seam in parallel.
+
+Seam integrity is then enforced at `validate` by the Scrutiny Validator (`seats/validators/scrutiny.md`): reaching across a seam is a finding even when the code works.
+
 ## Per-phase commits
 
 Every phase transition produces a git commit:

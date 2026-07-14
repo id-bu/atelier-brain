@@ -11,7 +11,7 @@ A meta-framework that turns any new personal project into a disciplined, autonom
 1. **Bootstrap** (`ORCHESTRATOR.md`) — entry prompt that turns any blank agent session into the AtelierBrain Orchestrator. Stable interface: read this one file, become the Orchestrator.
 2. **Triage** (`lifecycle/triage.md`) — 2-stage Light/Full classifier with adversarial override.
 3. **Seats** (`seats/`) — vendor-agnostic role specs: Orchestrator, Worker, 5 Validator archetypes. A Seat = model + prompt + tools + handoff contract.
-4. **Lifecycle** (`lifecycle/`) — phase definitions (`spec`, `mission`, `validate`, `handoff`, and the optional `design` track) and the protocol that moves a mission between them.
+4. **Lifecycle** (`lifecycle/`) — phase definitions (`spec`, `mission`, `validate`, `handoff`, the `architecture` track, and the optional `design` track) and the protocol that moves a mission between them.
 5. **Protocol** (`protocol/`) — `state.yaml` schema and structured-handoff schema.
 6. **Templates** (`templates/`) — per-project-type starter kits. Each template carries `AGENTS.md` + `STATE.md` skeletons + Module Map prompt.
 7. **Skills** (`skills/`) — optional installable packages for Claude Code and Codex (power-user convenience; not required).
@@ -47,6 +47,15 @@ AtelierBrain is "done" when:
 - New `lifecycle/design.md` (the whole track) + `surface_map.md` template; schemas + AGENTS.md template updated
 - Design is authored in planning, verified in validation, never produced during `implement`; backend/CLI/library projects skip it entirely
 
+**Phase 1.3 — Architecture track added (design for the evolve direction):**
+- New `lifecycle/architecture.md` (the whole track) — every Full Mission, no gate
+- Module Map (`lifecycle/spec.md` step 3) gains a per-module **Evolution axis** (4th field beside interface / hidden-complexity / why-forbidden)
+- New Spec step 3a: the **evolvability stress-test** — trace the 3–5 likely post-v1 changes against the map; re-cut any seam a change would ripple across, before building
+- `lifecycle/mission.md` gains two rules: **build to the seam, not past it** + **seam-first ordering** (freeze a shared seam before dependents build)
+- Scrutiny Validator gains a **seam-integrity** check (crossing a seam is a finding even when the code works) — new finding category
+- ORCHESTRATOR strategic constraint + Orchestrator seat birth-step updated; STATE.md template records the Evolution axis; README lineage adds Ford/Parsons/Kua
+- Source: promoted from the **CX Signals (FOR-582)** dogfood, where per-module evolution notes, two frozen seams, and seam-first mission ordering (M001 froze schema+interfaces; engine/portal/UI never touched each other) were proven in practice
+
 ✅ Repo skeleton initialized at `~/Projects/personal/atelier-brain/`
 ✅ `ORCHESTRATOR.md` — bootstrap entry prompt
 ✅ `README.md` — what it is, how to bootstrap from any surface, hybrid autonomy docs
@@ -60,14 +69,15 @@ AtelierBrain is "done" when:
 ✅ `templates/script/` — light archetype README with substitution defaults
 ✅ **Initial commit + push to `github.com/id-bu/atelier-brain`** (public, branch `main`)
 ✅ `lifecycle/design.md` + design-track wiring (Phase 1.2, branch `design-phase`)
-⬜ **Pilot run** — pick one real pet project; run a Full Mission end-to-end; capture gaps
+✅ `lifecycle/architecture.md` + architecture-track wiring (Phase 1.3)
+✅ **First dogfood** — CX Signals (FOR-582) run as an AtelierBrain project (missions 001–005); first framework delta promoted from it = the architecture track
 
-**Not yet started:** Phase 2 (skill packages for CC/Codex), Phase 3 (autonomous `/schedule` routine).
+**Not yet started:** Phase 2 (skill packages for CC/Codex), Phase 3 (autonomous `/schedule` routine). More CX Signals retro deltas still queued for folding in.
 
 ## What's Next
 
-1. **Merge `design-phase` → `main`** so the design track is live for bootstrap-by-URL.
-2. **Pilot run** — pick one real pet project (ideally one *with* a UI, to exercise the design track end-to-end). Bootstrap a blank Claude Code session against `ORCHESTRATOR.md` and run a Full Mission. Every gap, ambiguity, or "this didn't work" is a candidate delta for the framework.
+1. **Commit + push the architecture track (Phase 1.3) to `main`** so it's live for bootstrap-by-URL.
+2. **Fold remaining CX Signals dogfood deltas** — the architecture track was the first promotion; more candidates are queued in that project's `.atelier/retro-candidates.md`. Triage each into a framework edit or drop it.
 3. **Phase 2** — write `skills/atelier-cc/` and `skills/atelier-codex/` installable packages so power users can `claude /atelier-init` instead of pasting the bootstrap prompt.
 4. **Phase 3** — write a sample `/schedule` routine for autonomous mission advancement; document the local-cron alternative.
 
