@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Static-analysis gate. Cheapest validator; runs first. Fails fast on lint, types, formatting, and code-review concerns before more expensive validators are invoked.
+Static-analysis gate. Cheapest validator; runs first. Fails fast on lint, types, formatting, code-review, and seam-integrity concerns before more expensive validators are invoked.
 
 ## Position in Pipeline
 
@@ -24,7 +24,7 @@ scrutiny_result:
   status: <pass|fail>
   findings:
     - severity: <error|warning>
-      category: <lint|type|format|review|naming-hygiene>
+      category: <lint|type|format|review|naming-hygiene|seam-integrity>
       location: <file:line>
       message: <short>
       suggestion: <optional one-line fix>
@@ -66,6 +66,17 @@ Examples that pass:
 - `"The CSV parser feature is complete"` → pass
 
 This rule exists because opaque IDs in agent output produce gibberish for humans reading STATE.md, commit history, or handoff trails. Hard gate.
+
+## Seam-Integrity Check (mandatory)
+
+Beyond code-level static analysis, Scrutiny checks that the change respects the **Module Map seams** (see `lifecycle/architecture.md`). A change is a finding **even when the code works** if it:
+
+- calls past a module's declared interface instead of through it,
+- writes or mutates another module's tables / owned state,
+- leaks internals a neighboring module was explicitly forbidden to know, or
+- drifts outside the module's declared **Evolution axis** (building in a direction the seam wasn't cut for).
+
+Working code that violates a seam is exactly the software entropy this framework exists to prevent. **Error-severity**, category `seam-integrity`. Reference: the Module Map in `STATE.md` → Abstraction Layers (seams + evolution axes). If a genuine feature *needs* to cross a seam, that is a Spec defect to escalate for a re-cut — not something the Worker silently routes around.
 
 ## Vendor Suggestion
 

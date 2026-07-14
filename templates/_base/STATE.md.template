@@ -11,7 +11,7 @@
 {{MODULE_MAP}}
 
 <!-- Each module declared as:
-1. **Module Name** — Stable public interface (one sentence). Hidden internal complexity (one sentence). Why other modules cannot know the internals.
+1. **Module Name** — Stable public interface (one sentence). Hidden internal complexity (one sentence). Why other modules cannot know the internals. Evolution axis: the direction this module is expected to change in, and why that change stays inside its seam (see .atelier/framework-snapshot/lifecycle/architecture.md).
 
 When design_track: on, also declare the Surface Map as a layer here — the UI design language (tokens, components, layout) committed at .atelier/design/system/. It is to the surface what the Module Map is to the internals. See .atelier/framework-snapshot/lifecycle/design.md.
 -->
